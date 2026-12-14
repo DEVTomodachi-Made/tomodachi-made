@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b16"><title>Tomodachi Made ♡</title>
+<meta name="description" content="Tomodachi Made — fitur publik untuk semua pengunjung. Login hanya diperlukan untuk Panel Admin.">
+<style>
+:root{--p:#bd35ff;--q:#f05aff;--bg:#10001b;--panel:#19002ceF;--txt:#fff2ff}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font:15px Arial,sans-serif;background:#090012}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(3,5,13,.76),rgba(3,5,13,.88)),url("./tomodachi-character.webp") center center/cover no-repeat fixed;filter:saturate(1.08);}
+header{position:sticky;top:0;z-index:4;background:#10001beF;border-bottom:1px solid var(--p);backdrop-filter:blur(12px)}
+.wrap{width:min(1080px,94%);margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-size:1.4rem;font-weight:900;font-style:italic;color:#f1b2ff;text-shadow:0 0 12px var(--p)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.join{color:#fceaff;text-decoration:none;padding:9px 12px;border:1px solid #9e35ce;border-radius:22px;font-size:.8rem}
+.join{background:#5b0785}
+.hero{min-height:370px;display:grid;place-items:center;text-align:center;padding:45px 10px}
+.heroBox{padding:30px 20px;width:min(780px,100%);border:1px solid var(--q);border-radius:25px;background:#150023d9;box-shadow:0 0 28px #b52aff66;backdrop-filter:blur(8px)}
+.kicker{letter-spacing:.22em;color:#e7a1ff;font-size:.75rem;font-weight:bold}
+h1{font-size:clamp(2.8rem,9vw,5.8rem);line-height:.95;margin:18px 0;color:white;text-shadow:0 0 12px #e75cff,0 0 32px #a000ff}
+h1 span{display:block;color:#d68aff}.hero p{line-height:1.7;color:#ead2f8}
+h2.heading{text-align:center;color:#f1aaff;letter-spacing:.12em;text-shadow:0 0 12px var(--p);font-size:1.2rem}
+.shell{border:1px solid var(--q);border-radius:24px;padding:18px;background:#0c001beF;box-shadow:0 0 24px #a32bff55;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.menu{min-height:105px;display:flex;align-items:center;gap:12px;text-align:left;color:white;cursor:pointer;padding:13px;border:1px solid var(--p);border-radius:17px;background:linear-gradient(135deg,#39045e,#10001f);box-shadow:inset 0 0 15px #b52aff33,0 0 12px #b52aff33;transition:.2s}
+.menu:hover{transform:translateY(-3px);box-shadow:0 0 22px #d23aff99;border-color:#ff8cff}
+.ico{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;font-size:1.65rem;border:2px solid #d65aff;background:#220044;box-shadow:0 0 13px var(--p)}
+.menu b{display:block;font-size:.83rem;margin-bottom:5px}.menu small{color:#d9b9eb;font-size:.7rem}.arr{margin-left:auto;color:#f3a4ff;font-size:1.4rem}
+.invite{display:flex;align-items:center;gap:18px;padding:20px;border:1px solid var(--p);border-radius:20px;background:#10001deF;margin:30px 0;box-shadow:0 0 20px #a52aff44}
+.mark{width:72px;height:72px;flex:0 0 72px;border-radius:50%;display:grid;place-items:center;font-size:2rem;border:2px solid var(--q)}
+.invite h3{color:#e9a0ff;margin:0 0 7px}.invite p{margin:0;line-height:1.5;font-size:.85rem}
+.cta{margin-left:auto;white-space:nowrap;text-decoration:none;color:white;background:linear-gradient(90deg,#8200df,#e32af0);border:1px solid #f4a1ff;border-radius:12px;padding:12px 15px;font-weight:bold}
+.features{display:flex;justify-content:center;flex-wrap:wrap;background:#10001deF;border:1px solid #9633ca;border-radius:18px;margin:25px auto 35px;padding:14px;max-width:700px}
+.features span{flex:1;min-width:120px;text-align:center;padding:8px;color:#edcaff}
+footer{text-align:center;padding:25px 10px;border-top:1px solid #8f29c1;background:#07000e;color:#cba5dc;font-size:.8rem}
+.modal{display:none;position:fixed;inset:0;z-index:10;background:#05000cce;backdrop-filter:blur(8px);padding:16px;place-items:center}
+.modal.show{display:grid}.dialog{width:min(540px,100%);max-height:85vh;display:flex;flex-direction:column;background:linear-gradient(145deg,#2c0349,#10001c);border:1px solid #e15cff;border-radius:20px;box-shadow:0 0 35px #b42aff99;overflow:hidden}
+.dhead{display:flex;align-items:center;gap:10px;padding:16px 18px;background:#30004d;border-bottom:1px solid #9d36c5}.dhead h2{font-size:1.05rem;color:#f2b6ff;flex:1;margin:0}
+.close{border:1px solid #dc6aff;border-radius:9px;background:#60117e;color:white;font-size:1.2rem;width:34px;height:34px;cursor:pointer}
+.dbody{padding:18px;overflow:auto;line-height:1.55}.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}.list li,.note{padding:10px 12px;border:1px solid #8e31b966;border-radius:11px;background:#170027}
+.list li:before{content:"★";color:#f18cff;margin-right:9px}.list a{color:#efa8ff;overflow-wrap:anywhere}.sub{color:#f0adff;font-weight:bold;margin:0 0 8px}.block{margin-bottom:17px}.empty{text-align:center;padding:28px;color:#e0c0f1}.empty strong{display:block;font-size:2rem}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.nav{align-items:flex-start}.hero{min-height:320px}.invite{flex-wrap:wrap}.cta{margin-left:0}}
+@media(max-width:430px){.grid{gap:8px}.shell{padding:10px}.menu{min-height:112px;align-items:flex-start;flex-direction:column;position:relative;padding:11px}.ico{width:43px;height:43px;flex-basis:43px;font-size:1.35rem}.menu b{font-size:.72rem}.menu small{font-size:.64rem}.arr{position:absolute;right:11px;top:12px}.invite{gap:12px}.mark{width:58px;height:58px;flex-basis:58px}}
+
+.tm-hero-copy{left:max(4vw,calc((100vw - 1200px)/2));width:min(58%,760px)}
+.tm-hero-copy .tm-main-title{font-size:clamp(1.75rem,5.5vw,4.4rem)!important;line-height:1.12!important;letter-spacing:-.035em!important;overflow-wrap:anywhere;text-wrap:balance}
+.tm-hero-copy .tm-main-slogan{font-size:clamp(.9rem,2vw,1.5rem)!important;line-height:1.5;font-weight:900;font-style:normal;letter-spacing:.025em;color:#fff;text-shadow:0 0 12px #168cff55}
+@media(max-width:650px){.tm-hero-banner{min-height:340px!important;height:48vh!important;max-height:500px}.tm-hero-copy{left:5%;top:50%;width:90%;padding:12px 0}.tm-hero-copy .tm-main-title{font-size:clamp(1.65rem,7.4vw,2.7rem)!important}.tm-hero-copy .tm-main-slogan{font-size:clamp(.82rem,3.5vw,1.1rem)!important}.tm-hero-shade{background:linear-gradient(90deg,#02040ce8 0%,#02040ca8 60%,#02040c62 100%),linear-gradient(0deg,#03050d 0%,transparent 45%,#03050d30 100%)}}
+
+.tm-video-section{width:min(1080px,94%);margin:18px auto 26px}
+.tm-video-card{background:linear-gradient(135deg,#07152b,#100b1c);border:1px solid #168cff;border-radius:18px;padding:14px;box-shadow:0 0 18px #168cff24}
+.tm-video-title{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:1.1rem;color:#fff}
+.tm-video-title:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,#168cff,#f32658)}
+.tm-video-card video,.tm-modal-video{display:block;width:100%;max-height:520px;aspect-ratio:16/9;object-fit:contain;background:#02040a;border:1px solid #263b5c;border-radius:12px}
+.tm-video-caption{margin:9px 2px 0;color:#cbd8ee;font-size:.86rem}
+.tm-modal-video-wrap{margin-top:14px;padding:10px;border:1px solid #168cff66;border-radius:14px;background:#07101f}
+.tm-modal-video-label{font-weight:800;margin:0 0 8px;color:#dceaff}
+@media(max-width:600px){.tm-video-section{margin:12px auto 20px}.tm-video-card{padding:10px}.tm-video-title{font-size:1rem}}
+
+</style></head><body>
+<header class="tm-topbar">
+ <div class="tm-top-inner">
+  <a class="tm-brand" href="#home" aria-label="Tomodachi Made Home"><img src="./tomodachi-character.webp" alt=""/><span>Tomodachi <em>Made</em> ♡</span></a>
+  <nav class="tm-topnav" aria-label="Navigasi utama"><a class="active" href="#home">⌂ <span>Home</span></a><a href="#about">ⓘ <span>About</span></a><a href="#menus">▦ <span>Menu</span></a><a href="#contact">✉ <span>Contact</span></a><a class="tm-nav-discord" href="https://discord.gg/n8aXbMeUD" target="_blank" rel="noopener">Join Discord ↗</a></nav>
+ </div>
+</header>
+<main class="tm-home">
+ <section class="tm-hero-banner" id="home" aria-label="Tomodachi Made welcome">
+  <div class="tm-hero-art"></div><div class="tm-hero-shade"></div>
+  <div class="tm-hero-copy"><h1 class="tm-main-title">👑 TOMODACHI MADE 👑</h1><p class="tm-main-slogan">PLAY → VOICE → MABAR → BERTEMAN</p><div class="tm-hero-line"></div></div>
+ </section>
+ <section class="tm-profile-strip" aria-label="Profil Tomodachi Made">
+  <div class="tm-profile-avatar"><img src="./tomodachi-character.webp" alt="Karakter Tomodachi Made"/></div>
+  <div class="tm-profile-copy"><h2>Tomodachi Made <span class="tm-verified">✓</span></h2><p>Welcome back, Friend!</p><small><i></i> Online <b>•</b> Game + Friends = Tomodachi Made ♡</small></div>
+  <a class="tm-start-btn" href="#menus"><span>▶</span> Mulai Sekarang <b>›</b></a>
+ </section>
+ <section class="tm-video-section" aria-label="Video utama Tomodachi Made">
+  <div class="tm-video-card">
+   <h2 class="tm-video-title">🎬 Video Utama TOMODACHI MADE</h2>
+   <video controls playsinline preload="metadata" poster="./tomodachi-character.webp">
+    <source src="./videos/146983.mp4" type="video/mp4"/>
+    Browser kamu belum mendukung pemutar video HTML5.
+   </video>
+   <p class="tm-video-caption">Kenali Tomodachi Made — Play → Voice → Mabar → Berteman.</p>
+  </div>
+ </section>
+ <section class="tm-feature-section" id="menus">
+  <div class="tm-section-heading"><span class="tm-heading-icon">♛</span><h2>👑 Menu Utama 👑</h2><span class="tm-heading-line"></span></div>
+  <div class="tm-main-features">
+   <button class="tm-feature-card tm-blue" data-id="discord"><span class="tm-feature-symbol">☁</span><span class="tm-feature-copy"><b>SERVER DISCORD</b><small>Join Our Discord Server</small></span><span class="tm-feature-arrow">›</span></button>
+   <button class="tm-feature-card tm-red" data-id="tiktok"><span class="tm-feature-symbol">♪</span><span class="tm-feature-copy"><b>TIKTOK MOMOD</b><small>Daftar akun TikTok Momod</small></span><span class="tm-feature-arrow">›</span></button>
+   <button class="tm-feature-card tm-blue" data-id="galleryGames"><span class="tm-feature-symbol">▧</span><span class="tm-feature-copy"><b>GALLERY ALL GAME</b><small>Lihat Semua Gallery Game</small></span><span class="tm-feature-arrow">›</span></button>
+   <button class="tm-feature-card tm-red" data-id="tiktokStaff"><span class="tm-feature-symbol">♟</span><span class="tm-feature-copy"><b>TIKTOK STAFF</b><small>Akun TikTok para Staff</small></span><span class="tm-feature-arrow">›</span></button>
+   <button class="tm-feature-card tm-blue" data-id="build"><span class="tm-feature-symbol">🧱</span><span class="tm-feature-copy"><b>BUILD MAP</b><small>Jasa dan daftar builder map</small></span><span class="tm-feature-arrow">›</span></button>
+   <button class="tm-feature-card tm-red" data-id="edit"><span class="tm-feature-symbol">🎬</span><span class="tm-feature-copy"><b>SHOT VIDEO</b><small>Jasa shooting dan edit video</small></span><span class="tm-feature-arrow">›</span></button>
+  </div>
+ </section>
+ <section class="tm-news-section" aria-labelledby="tm-news-title">
+  <div class="tm-section-heading tm-news-heading"><span class="tm-heading-icon">📣</span><h2 id="tm-news-title">Info <em>Terbaru</em></h2><a href="#about">Lihat Semua ↗</a></div>
+  <article class="tm-news-card"><div class="tm-news-art"><img src="./tomodachi-character.webp" alt="Tomodachi Made" loading="lazy"/></div><div class="tm-news-copy"><span class="tm-news-tag">Update</span><h3>Selamat Datang di Tomodachi Made!</h3><p>Terima kasih telah menggunakan website ini. Nikmati semua fitur terbaiknya!</p><small>▣ &nbsp;12 Desember 2026 · Tomodachi Made</small></div></article>
+ </section>
+
+ <section class="invite" id="about"><div class="mark"><img src="./tomodachi-character.webp" alt=""/></div><div><h3>Tomodachi Made</h3><p><b>COMMUNITY SERVER</b><br>Tomodachi Made bukan Community/Fams/Circle! Kita hanyalah sebuah server, di mana kita bisa memperluas pertemanan kita.</p></div><a class="cta" href="https://discord.gg/n8aXbMeUD" target="_blank" rel="noopener">JOIN NOW ↗</a></section>
+ <div class="features"><span>🎮<br>Berteman</span><span>👥<br>Berkembang</span><span>♛<br>Bersama</span><span>♥<br>Tomodachi Made</span></div>
+</main>
+<nav class="tm-bottom-nav" aria-label="Navigasi bawah"><a class="selected" href="#home"><span>⌂</span><b>Home</b></a><a href="#menus"><span>▦</span><b>Fitur</b></a><a href="#contact"><span>▤</span><b>Chat</b></a><button type="button" id="tm-bottom-admin"><span>♙</span><b>Profil</b></button></nav>
+<footer id="contact"><b class="tm-footer-brand">♛ — Tomodachi <em>Made</em> —</b><br>© 2026 Tomodachi Made. All Rights Reserved.<br><br>Play · Connect · Together</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="title"><div class="dialog"><div class="dhead">🐾<h2 id="title">Tomodachi Made</h2><button class="close" id="close">×</button></div><div class="dbody" id="body"></div></div></div>
+<script>
+const d1="https://discord.gg/n8aXbMeUD",d2="https://discord.gg/rkrf4Az68";
+const tt=[
+["Mikuu","https://www.tiktok.com/@maulzznt?_r=1&_t=ZS-9BxQvMZxIak"],
+["Sakaa","https://www.tiktok.com/@_akbar1221?_r=1&_t=ZS-9BxR1OROdqk"],
+["Bubu","https://www.tiktok.com/@bubuu101112?_r=1&_t=ZS-9BxR3bmy7PT"],
+["Hulla",null,"Private Katanya"],
+["Cheyy","https://www.tiktok.com/@panggilajashey?_r=1&_d=f5hc6ibh1a9i52&sec_uid=MS4wLjABAAAA5fFI29AjdfsTgNLl_3S1alF21P2Jhba_Ptb8Kt0YHLrE8WXXwfkA3fDDDcNqsQYV&share_author_id=7316705593855083526&sharer_language=id&source=h5_t&u_code=ec3gbfhc981cf0&timestamp=1796423312&user_id=7323026860810650629&sec_user_id=MS4wLjABAAAAGKlZG3QcbZg-AP889j0trkSpG5Nsax_zZcCz6_ZVgi9sK1PIt1eSfKkuepfBIyE5&item_author_type=2&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7712316533960197894&share_link_id=3aad0687-5222-4338-b11c-741485699c3c&share_app_id=1180&ugbiz_name=ACCOUNT&ug_btm=b9081%2Cb5836&social_share_type=5&share_enter_from=others_homepage&item_author_type=2&enable_checksum=1"],
+["Mputt","https://www.tiktok.com/@_justputri?_r=1&_d=f5hc6ibh1a9i52&sec_uid=MS4wLjABAAAAvtjEiJ0nQ7pO1pgtGz4lttGrQJHtQdWKqbtf4veagarvFssWbltyStx2ol1tHcua&share_author_id=6790666674665997313&sharer_language=id&source=h5_t&u_code=ec3gbfhc981cf0&timestamp=1796423413&user_id=7323026860810650629&sec_user_id=MS4wLjABAAAAGKlZG3QcbZg-AP889j0trkSpG5Nsax_zZcCz6_ZVgi9sK1PIt1eSfKkuepfBIyE5&item_author_type=2&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7712316533960197894&share_link_id=63771da0-7c3a-48aa-937f-a4a37da41c40&share_app_id=1180&ugbiz_name=ACCOUNT&ug_btm=b9081%2Cb5836&social_share_type=5&share_enter_from=others_homepage&item_author_type=2&enable_checksum=1"],
+["Relzx","https://www.tiktok.com/@relzx_091?_r=1&_t=ZS-9BxR7rdNoWd"],
+["Shinchann","https://www.tiktok.com/@keyyysha73?_r=1&_t=ZS-9BxR8NY7Pjs"],
+["Lolly","https://www.tiktok.com/@xlollyta18?_r=1&_t=ZS-9BxRBXRtYQc"],
+["Veronica",null,"Private"],["Jeslinn",null,"Private"],["Flowy",null,"Soon"]];
+const ul=a=>'<ul class="list">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+const linked=(name,url)=>'<li><b>'+name+'</b> : <a href="'+url+'" target="_blank" rel="noopener">Buka tautan ↗</a></li>';
+const data={
+staff:["STAFF / MOMOD",ul(["𝗠𝗶𝗸𝘂𝘂","𝗦𝗮𝗸𝗮𝗮","𝗖𝗵𝗲𝘆𝘆","𝗠𝗽𝘂𝘁𝘁","𝗥𝗲𝗹𝘇𝘅","𝗩𝗲𝗿𝗼𝗻𝗶𝗰𝗮","𝗝𝗲𝘀𝗹𝗶𝗻𝗻","𝗦𝗵𝗶𝗻𝗰𝗵𝗮𝗻𝗻","𝗛𝘂𝗹𝗹𝗮","𝗕𝘂𝗯𝘂","𝗟𝗼𝗹𝗹𝘆","𝗙𝗹𝗼𝘄𝘆"])],
+discord:["SERVER DISCORD",'<div class="block"><p class="sub">★ 𝗧𝗼𝗺𝗼𝗱𝗮𝗰𝗵𝗶 𝗠𝗮𝗱𝗲</p><p><a href="'+d1+'" target="_blank">'+d1+'</a></p></div><div class="block"><p class="sub">★ 𝗩𝗮𝗺𝗼𝘀 𝗦𝘂𝗿𝘃𝗶𝘃𝗼𝗿</p><p><a href="'+d2+'" target="_blank">'+d2+'</a></p></div>'],
+admin:["C1ST ADMIN",ul(["𝗢𝗪𝗡𝗘𝗥 : 𝗠𝗶𝗸𝘂𝘂","𝗔𝗱𝗺𝗶𝗻 : 𝗔𝗟𝗟 𝗞𝗼𝗽𝗲𝘁","𝗔𝗱𝗺𝗶𝗻 : 𝗥𝗮𝗿𝗮𝘄𝘄","𝗔𝗱𝗺𝗶𝗻 : 𝗠𝗶𝗺𝗮𝗮"])],
+community:["COMMUNITY",ul(["𝗔𝗸𝗮𝗺𝘀𝗶 𝗦𝘁𝘂𝗱𝗶𝗼","𝗩𝗮𝗺𝗼𝘀 𝗦𝘂𝗿𝘃𝗶𝘃𝗼𝗿"])+'<p class="note">[ 𝗟𝗶𝗻𝗸 𝗠𝗶𝗻𝘁𝗮 𝗠𝗼𝗺𝗼𝗱 ]</p>'],
+maps:["LIST MAP SERVER",ul(["𝗦𝗶𝗹𝗲𝗻𝗰𝗶𝗼 𝗞𝗶𝘀𝗮𝗵 𝗚𝗲𝗹𝗮𝗽","𝗩𝗮𝗺𝗼𝘀 𝗢𝗯𝘀𝘁𝗮𝗰𝗹𝗲"])],
+galleryGames:["GALLERY ALL GAME",'<p>Galeri video game Tomodachi Made.</p><div class="tm-modal-video-wrap"><p class="tm-modal-video-label">🎬 GALLERY ALL GAME</p><video class="tm-modal-video" controls playsinline preload="metadata"><source src="./videos/146984.mp4" type="video/mp4"/>Browser kamu belum mendukung pemutar video HTML5.</video></div>'],
+gallery:["GALLERY ROBLOX",'<div class="empty"><strong>♡</strong>Gallery masih kosong dulu.</div>'],
+tiktokStaff:["TIKTOK STAFF",'<p>Video TikTok untuk memperkenalkan staff Tomodachi Made.</p><div class="tm-modal-video-wrap"><p class="tm-modal-video-label">🎬 TIKTOK STAFF</p><video class="tm-modal-video" controls playsinline preload="metadata"><source src="./videos/146987.mp4" type="video/mp4"/>Browser kamu belum mendukung pemutar video HTML5.</video></div>'],
+build:["JASA BUILD MAP",ul(["𝗦𝗵𝗶𝗻𝗰𝗵𝗮𝗻𝗻 [𝗗𝗘𝗩]","𝗜𝗮𝗻 [𝗗𝗘𝗩]","𝗠𝗶𝗸𝘂𝘂 [𝗗𝗘𝗩]"])+'<p class="note">𝗛𝗮𝗻𝘆𝗮 𝗔𝗱𝗮 𝗱𝗶 𝗗𝗶𝘀𝗰𝗼𝗿𝗱, 𝗣𝗮𝘀𝘁𝗶𝗸𝗮𝗻 𝗨𝘀𝗲𝗿𝗻𝗮𝗺𝗲 𝗦𝗮𝗺𝗮, 𝗦𝗲𝗹𝗮𝗶𝗻 𝗜𝘁𝘂 𝗖𝗹𝗼𝗻𝗲!</p><a class="cta" href="'+d1+'" target="_blank">DM melalui Discord ↗</a>'],
+edit:["JASA SHOT / EDIT",ul(["★ Mikuu [Official][Editting]","★ Dynaa [Short][Kameramen]"])],
+tiktok:["TIKTOK MOMOD",'<ul class="list">'+tt.map(([n,u,s])=>u?linked(n,u):'<li><b>'+n+'</b> : '+s+'</li>').join('')+'</ul>'+ '<div class="tm-modal-video-wrap"><p class="tm-modal-video-label">🎬 TIKTOK MOMOD</p><video class="tm-modal-video" controls playsinline preload="metadata"><source src="./videos/146985.mp4" type="video/mp4"/>Browser kamu belum mendukung pemutar video HTML5.</video></div>']
+};
+const modal=document.getElementById("modal"),title=document.getElementById("title"),body=document.getElementById("body");
+document.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",()=>{let x=data[b.dataset.id];title.textContent=x[0];body.innerHTML=x[1];modal.classList.add("show");document.body.style.overflow="hidden"}));
+function shut(){modal.classList.remove("show");document.body.style.overflow=""}
+document.getElementById("close").addEventListener("click",shut);
+modal.addEventListener("click",e=>{if(e.target===modal)shut()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")shut()});
+</script>
+<!-- TOMODACHI MADE SUPABASE CMS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+#tm-admin-launch{position:fixed;right:14px;bottom:14px;z-index:20;border:1px solid #ef9aff;border-radius:30px;padding:11px 16px;background:linear-gradient(90deg,#5b0785,#a62bd0);color:white;font-weight:bold;box-shadow:0 0 18px #bd35ff88;cursor:pointer}
+#tm-admin-overlay{display:none;position:fixed;inset:0;z-index:30;background:#07000eeF;backdrop-filter:blur(10px);padding:14px;overflow:auto;color:#fff2ff;font:14px Arial,sans-serif}
+#tm-admin-overlay.open{display:block}
+.tm-admin-card{width:min(760px,100%);margin:18px auto;background:#19002c;border:1px solid #d65aff;border-radius:18px;padding:17px;box-shadow:0 0 28px #a32bff66}
+.tm-admin-card h2,.tm-admin-card h3{color:#f1aaff;margin:5px 0 12px}.tm-admin-card label{display:block;margin:12px 0 6px;color:#e9c8f8;font-weight:bold}
+.tm-admin-card input,.tm-admin-card textarea,.tm-admin-card select{width:100%;box-sizing:border-box;background:#0d0018;color:white;border:1px solid #9e35ce;border-radius:10px;padding:11px;font:14px Arial,sans-serif}
+.tm-admin-card textarea{min-height:180px;resize:vertical;line-height:1.5}.tm-admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tm-admin-actions button,.tm-admin-card button{background:#650b8e;color:white;border:1px solid #e08aff;border-radius:10px;padding:10px 13px;font-weight:bold;cursor:pointer}
+.tm-admin-actions .secondary{background:#24102f}.tm-admin-hint{color:#d8b8e8;font-size:12px;line-height:1.5}.tm-admin-status{padding:10px;border-radius:9px;background:#10001c;margin-top:10px;white-space:pre-wrap}
+.tm-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px}.tm-gallery-item{background:#10001c;border:1px solid #78309a;border-radius:10px;padding:8px;overflow:hidden}.tm-gallery-item img{width:100%;height:110px;object-fit:cover;border-radius:7px}.tm-gallery-item button{margin-top:7px;width:100%;padding:7px}
+.tm-public-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.tm-public-gallery figure{margin:0;background:#170027;border:1px solid #8e31b9;border-radius:11px;padding:7px}.tm-public-gallery img{width:100%;height:130px;object-fit:cover;border-radius:7px}.tm-public-gallery figcaption{font-size:12px;margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:480px){#tm-admin-overlay{padding:6px}.tm-admin-card{padding:12px;margin:8px auto}}
+</style>
+<button id="tm-admin-launch" type="button">♛ Admin</button>
+<div id="tm-admin-overlay" aria-hidden="true">
+ <div class="tm-admin-card">
+  <div style="display:flex;align-items:center;gap:10px"><div style="flex:1"><h2>🐾 TOMODACHI MADE</h2><div class="tm-admin-hint">Owner / Admin Dashboard</div></div><button id="tm-admin-close" type="button">Tutup ✕</button></div>
+  <section id="tm-login-view">
+   <h3>Login Owner / Admin</h3>
+   <p class="tm-admin-hint">Masukkan email akun yang sudah terdaftar sebagai Owner/Admin. Kami akan mengirim tautan login ke email.</p>
+   <label for="tm-login-email">Email</label><input id="tm-login-email" type="email" autocomplete="username" placeholder="email@contoh.com">
+   <label for="tm-login-password">Password admin</label><input id="tm-login-password" type="password" autocomplete="current-password" placeholder="Password akun Supabase">
+   <div class="tm-admin-actions"><button id="tm-password-login" type="button">Login dengan password</button><button id="tm-send-link" type="button" class="secondary">Kirim tautan email</button></div>
+   <div class="tm-admin-hint">Login password tidak memakai kuota email. Akun harus sudah dibuat di Supabase Auth dan terdaftar sebagai Owner/Admin.</div>
+   <div id="tm-login-status" class="tm-admin-status" aria-live="polite">Belum login.</div>
+  </section>
+  <section id="tm-dashboard-view" hidden>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><h3>Kelola Website</h3><div id="tm-admin-email" class="tm-admin-hint"></div></div><button id="tm-logout" type="button" class="secondary">Logout</button></div>
+   <label for="tm-section-select">Bagian website</label>
+   <select id="tm-section-select">
+    <option value="discord">Server Discord</option>
+    <option value="tiktok">TikTok Momod</option>
+    <option value="galleryGames">Gallery All Game</option>
+    <option value="tiktokStaff">TikTok Staff</option>
+    <option value="build">Build Map</option>
+    <option value="edit">Shot Video</option>
+   </select>
+   <label for="tm-section-title">Judul fitur / popup</label><input id="tm-section-title" type="text">
+   <label for="tm-section-content">Isi (satu item per baris)</label><textarea id="tm-section-content" spellcheck="false"></textarea>
+   <div class="tm-admin-hint" id="tm-section-help">Masukkan satu nama per baris.</div>
+   <div class="tm-admin-actions"><button id="tm-save-section" type="button">Simpan bagian ini</button><button id="tm-refresh" type="button" class="secondary">Muat ulang data</button></div>
+   <hr style="border:0;border-top:1px solid #3f8cff;margin:20px 0">
+   <h3>Kelola Kategori & Daftar</h3>
+   <p class="tm-admin-hint">Buat kategori baru, pilih kategori yang ingin diedit, lalu isi satu item per baris. Judul dan isi fitur juga dapat diubah dari editor Bagian Website di atas. Untuk TikTok dan tautan, gunakan format <b>Nama | URL</b>.</p>
+   <label for="tm-group-select">Fitur</label>
+   <select id="tm-group-select"><option value="tiktok">TikTok Momod — kategori</option><option value="galleryGames">Gallery All Game — kategori</option></select>
+   <label for="tm-group-category-select">Kategori tersimpan</label><select id="tm-group-category-select"></select>
+   <label for="tm-group-name">Nama kategori</label><input id="tm-group-name" type="text" placeholder="Contoh: Roblox / Staff Tomodachi Made">
+   <label for="tm-group-items">Daftar isi (satu item per baris)</label><textarea id="tm-group-items" spellcheck="false" placeholder="Nama | https://tautan"></textarea>
+   <div class="tm-admin-actions"><button id="tm-group-new" type="button" class="secondary">Kategori baru</button><button id="tm-group-save" type="button">Simpan kategori & daftar</button><button id="tm-group-delete" type="button" class="secondary">Hapus kategori</button></div>
+   <hr style="border:0;border-top:1px solid #3f8cff;margin:20px 0">
+   <h3>Gallery All Game — Upload Gambar</h3><p class="tm-admin-hint">Hanya Owner/Admin dapat mengunggah dan menghapus gambar. Gambar dapat dilihat publik.</p>
+   <label for="tm-gallery-category">Kategori game untuk gambar</label><select id="tm-gallery-category"></select><label for="tm-gallery-file">Pilih gambar</label><input id="tm-gallery-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+   <label for="tm-gallery-caption">Caption (opsional, berlaku untuk semua gambar yang dipilih)</label><input id="tm-gallery-caption" type="text" maxlength="120" placeholder="Contoh: Momen bermain bersama">
+   <div class="tm-admin-actions"><button id="tm-upload-gallery" type="button">Upload gambar</button></div>
+   <div id="tm-gallery-admin" class="tm-gallery-grid"></div>
+   <div id="tm-dashboard-status" class="tm-admin-status" aria-live="polite">Dashboard siap.</div>
+  </section>
+ </div>
+</div>
+<script>
+(()=>{
+ 'use strict';
+ const SUPABASE_URL='https://fdepiovrvpjbweofbirj.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_8YsAoDS9BU4UeYwC14v2DQ_bRVL2Ydx';
+ const BUCKET='site-assets';
+ const TABLE='site_content';
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ const $=id=>document.getElementById(id);
+ const overlay=$('tm-admin-overlay'), loginView=$('tm-login-view'), dashView=$('tm-dashboard-view');
+ const titles={discord:'SERVER DISCORD',tiktok:'TIKTOK MOMOD',galleryGames:'GALLERY ALL GAME',tiktokStaff:'TIKTOK STAFF',build:'BUILD MAP',edit:'SHOT VIDEO'};
+ const groupDefaults={tiktok:['Momod Tomodachi Made','Member Vamos Survivor'],galleryGames:['Roblox','Mole','PUBG','Epep','Valorant','GTA','Genshin','Lainnya']};
+ const defaults={
+  staff:['𝗠𝗶𝗸𝘂𝘂','𝗦𝗮𝗸𝗮𝗮','𝗖𝗵𝗲𝘆𝘆','𝗠𝗽𝘂𝘁𝘁','𝗥𝗲𝗹𝘇𝘅','𝗩𝗲𝗿𝗼𝗻𝗶𝗰𝗮','𝗝𝗲𝘀𝗹𝗶𝗻𝗻','𝗦𝗵𝗶𝗻𝗰𝗵𝗮𝗻𝗻','𝗛𝘂𝗹𝗹𝗮','𝗕𝘂𝗯𝘂','𝗟𝗼𝗹𝗹𝘆','𝗙𝗹𝗼𝘄𝘆'],
+  discord:['𝗧𝗼𝗺𝗼𝗱𝗮𝗰𝗵𝗶 𝗠𝗮𝗱𝗲 | https://discord.gg/n8aXbMeUD','𝗩𝗮𝗺𝗼𝘀 𝗦𝘂𝗿𝘃𝗶𝘃𝗼𝗿 | https://discord.gg/rkrf4Az68'],
+  admin:['𝗢𝗪𝗡𝗘𝗥 : 𝗠𝗶𝗸𝘂𝘂','𝗔𝗱𝗺𝗶𝗻 : 𝗔𝗟𝗟 𝗞𝗼𝗽𝗲𝘁','𝗔𝗱𝗺𝗶𝗻 : 𝗥𝗮𝗿𝗮𝘄𝘄','𝗔𝗱𝗺𝗶𝗻 : 𝗠𝗶𝗺𝗮𝗮'],
+  community:['𝗔𝗸𝗮𝗺𝘀𝗶 𝗦𝘁𝘂𝗱𝗶𝗼','𝗩𝗮𝗺𝗼𝘀 𝗦𝘂𝗿𝘃𝗶𝘃𝗼𝗿','[ 𝗟𝗶𝗻𝗸 𝗠𝗶𝗻𝘁𝗮 𝗠𝗼𝗺𝗼𝗱 ]'],
+  maps:['𝗦𝗶𝗹𝗲𝗻𝗰𝗶𝗼 𝗞𝗶𝘀𝗮𝗵 𝗚𝗲𝗹𝗮𝗽','𝗩𝗮𝗺𝗼𝘀 𝗢𝗯𝘀𝘁𝗮𝗰𝗹𝗲'],
+  build:['𝗦𝗵𝗶𝗻𝗰𝗵𝗮𝗻𝗻 [𝗗𝗘𝗩]','𝗜𝗮𝗻 [𝗗𝗘𝗩]','𝗠𝗶𝗸𝘂𝘂 [𝗗𝗘𝗩]','𝗛𝗮𝗻𝘆𝗮 𝗔𝗱𝗮 𝗱𝗶 𝗗𝗶𝘀𝗰𝗼𝗿𝗱, 𝗣𝗮𝘀𝘁𝗶𝗸𝗮𝗻 𝗨𝘀𝗲𝗿𝗻𝗮𝗺𝗲 𝗦𝗮𝗺𝗮, 𝗦𝗲𝗹𝗮𝗶𝗻 𝗜𝘁𝘂 𝗖𝗹𝗼𝗻𝗲!'],
+  edit:['Mikuu | Jasa shooting / editing video','Dynaa | Short video / kameramen'],
+  tiktokStaff:['Mikuu | https://www.tiktok.com/@maulzznt','Sakaa | https://www.tiktok.com/@_akbar1221','Shinchann | https://www.tiktok.com/@keyyysha73'],
+  tiktok:['Mikuu | https://www.tiktok.com/@maulzznt','Sakaa | https://www.tiktok.com/@_akbar1221','Bubu | https://www.tiktok.com/@bubuu101112','Hulla | Private Katanya','Cheyy | https://www.tiktok.com/@panggilajashey','Mputt | https://www.tiktok.com/@_justputri','Relzx | https://www.tiktok.com/@relzx_091','Shinchann | https://www.tiktok.com/@keyyysha73','Lolly | https://www.tiktok.com/@xlollyta18','Veronica | Private','Jeslinn | Private','Flowy | Soon']
+ };
+ let cms={sections:{},gallery:[],groups:{}},isAdmin=false;
+ const groupKeyList=['tiktok','galleryGames'];
+ const escapeHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const lines=v=>Array.isArray(v)?v.join('\n'):'';
+ function status(id,msg){$(id).textContent=msg;}
+ function normalize(){if(!cms||typeof cms!=='object')cms={};if(!cms.sections)cms.sections={};if(cms.sections.tiktok&&cms.sections.tiktok.title==='TIKTOK LIST')cms.sections.tiktok.title='TIKTOK MOMOD';if(!cms.groups)cms.groups={};for(const k of Object.keys(titles)){if(k==='galleryGames')continue;if(!cms.sections[k])cms.sections[k]={title:titles[k],items:defaults[k]||[]};if(!Array.isArray(cms.sections[k].items))cms.sections[k].items=[];}if(!Array.isArray(cms.gallery))cms.gallery=[];for(const k of groupKeyList){if(!Array.isArray(cms.groups[k])){let cats=(groupDefaults[k]||[]).map(name=>({name,items:[]}));if(k==='tiktok'&&Array.isArray(cms.sections.tiktok?.items)&&cms.sections.tiktok.items.length)cats[0].items=cms.sections.tiktok.items.slice();cms.groups[k]=cats;}}cms.gallery=cms.gallery.map(g=>({...g,category:g.category||'၊| 𝗥𝗼𝗯𝗹𝗼𝘅 |၊'}));}
+ async function fetchCms(){
+  const {data,error}=await client.from(TABLE).select('content').eq('content_key','website').maybeSingle();
+  if(error)throw error;
+  if(data&&data.content)cms=data.content;
+  else {cms={sections:{},gallery:[]};for(const k of Object.keys(titles))cms.sections[k]={title:titles[k],items:defaults[k]||[]};}
+  normalize();renderAll();
+ }
+ function renderSection(k){
+  const sec=cms.sections[k]||{title:titles[k],items:[]};const items=sec.items||[];
+  if(k==='discord')return '<div class="tm-discord-card"><div class="tm-discord-mark">☁</div><h3>၊| 𝗧𝗼𝗺𝗼𝗱𝗮𝗰𝗵𝗶 𝗠𝗮𝗱𝗲 |၊</h3><p>Gabung dengan komunitas Tomodachi Made.</p><a class="cta" href="https://discord.gg/n8aXbMeUD" target="_blank" rel="noopener">Join Server Discord ↗</a></div>';
+  if(k==='tiktok'||k==='galleryGames')return renderGroupLanding(k);
+  if(k==='gallery')return renderGroupLanding('galleryGames');
+  if(k==='build'||k==='edit')return '<ul class="list">'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul><p class="note">Untuk informasi lebih lanjut, hubungi kami melalui Discord.</p><a class="cta" href="https://discord.gg/n8aXbMeUD" target="_blank" rel="noopener">Hubungi melalui Discord ↗</a>';
+  if(k==='tiktokStaff')return '<ul class="list">'+items.map(x=>{const a=String(x).split('|'),n=(a[0]||'').trim(),u=(a[1]||'').trim();return '<li><b>'+escapeHtml(n)+'</b>'+(u.startsWith('http')?' — <a href="'+escapeHtml(u)+'" target="_blank" rel="noopener">Buka TikTok ↗</a>':u?' — '+escapeHtml(u):'')+'</li>';}).join('')+'</ul>';
+  return '<ul class="list">'+items.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul>';
+ }
+ function renderGroupLanding(k){const cats=cms.groups[k]||[];if(!cats.length)return '<div class="empty">Belum ada kategori. Admin dapat menambahkannya melalui Panel Admin.</div>';return '<div class="tm-category-grid">'+cats.map((c,i)=>'<button class="tm-category-card" type="button" data-tm-group-cat="'+escapeHtml(k)+'" data-tm-group-index="'+i+'"><span class="tm-category-icon">'+(k==='tiktok'?'♪':k==='galleryGames'?'▧':'🎮')+'</span><b>'+escapeHtml(c.name)+'</b><span class="tm-category-arrow">↗</span></button>').join('')+'</div>';}
+ function renderGroupItems(k,index){const c=(cms.groups[k]||[])[index];if(!c)return '<p class="empty">Kategori tidak ditemukan.</p>';if(k==='galleryGames'){const imgs=cms.gallery.filter(g=>g.category===c.name);return '<button class="tm-back" type="button" data-tm-group-back="'+escapeHtml(k)+'">← Semua kategori</button><h3>'+escapeHtml(c.name)+'</h3>'+(!imgs.length?'<div class="empty">Belum ada gambar di kategori ini.</div>':'<div class="tm-public-gallery">'+imgs.map(g=>'<figure><a href="'+escapeHtml(g.url)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(g.url)+'" alt="'+escapeHtml(g.caption||c.name)+'"></a><figcaption>'+escapeHtml(g.caption||c.name)+'</figcaption></figure>').join('')+'</div>');}const rows=c.items||[];return '<button class="tm-back" type="button" data-tm-group-back="'+escapeHtml(k)+'">← Semua kategori</button><h3>'+escapeHtml(c.name)+'</h3>'+(!rows.length?'<div class="empty">Daftar masih kosong. Admin dapat menambahkan item melalui Panel Admin.</div>':'<ul class="list">'+rows.map(x=>{const a=String(x).split('|'),n=(a[0]||'').trim(),u=(a[1]||'').trim();return '<li><b>'+escapeHtml(n)+'</b>'+(u.startsWith('http')?' — <a href="'+escapeHtml(u)+'" target="_blank" rel="noopener">Buka tautan ↗</a>':u?' — '+escapeHtml(u):'')+'</li>';}).join('')+'</ul>');}
+ function renderGalleryPublic(){if(!cms.gallery.length)return '<div class="empty"><strong>♡</strong>Gallery masih kosong dulu.</div>';return '<div class="tm-public-gallery">'+cms.gallery.map(g=>'<figure><a href="'+escapeHtml(g.url)+'" target="_blank" rel="noopener"><img loading="lazy" src="'+escapeHtml(g.url)+'" alt="'+escapeHtml(g.caption||'Gallery All Game')+'"></a><figcaption>'+escapeHtml(g.caption||g.category||'Gallery All Game')+'</figcaption></figure>').join('')+'</div>';}
+ function renderAll(){document.querySelectorAll('[data-id]').forEach(b=>{b.dataset.tmCms='1';const k=b.dataset.id==='gallery'?'galleryGames':b.dataset.id;const titleEl=b.querySelector('.tm-feature-copy b');if(titleEl&&cms.sections&&cms.sections[k]&&cms.sections[k].title)titleEl.textContent=cms.sections[k].title;});}
+ function showSection(k){const sec=cms.sections[k]||{title:titles[k],items:[]};$('title').textContent=sec.title||titles[k];$('body').innerHTML=renderSection(k);$('modal').classList.add('show');document.body.style.overflow='hidden';$('body').dataset.tmCurrentGroup=k;}
+ // Capture menu clicks before the original static demo handlers; Supabase content takes priority.
+ document.addEventListener('click',e=>{const cat=e.target.closest('[data-tm-group-cat]');if(cat){e.preventDefault();const k=cat.dataset.tmGroupCat;$('body').innerHTML=renderGroupItems(k,Number(cat.dataset.tmGroupIndex));return;}const back=e.target.closest('[data-tm-group-back]');if(back){e.preventDefault();$('body').innerHTML=renderGroupLanding(back.dataset.tmGroupBack);return;}const b=e.target.closest('[data-id]');if(!b)return;const k=b.dataset.id==='gallery'?'galleryGames':b.dataset.id;if(!titles[k])return;e.preventDefault();e.stopImmediatePropagation();showSection(k);},true);
+ $('tm-admin-launch').addEventListener('click',()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');});
+ $('tm-admin-close').addEventListener('click',()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');});
+ async function checkAdmin(){const {data:{user}}=await client.auth.getUser();if(!user){isAdmin=false;loginView.hidden=false;dashView.hidden=true;return;}const {data:role,error}=await client.from('site_admins').select('role').eq('user_id',user.id).maybeSingle();if(error)throw error;if(!role||!['owner','admin'].includes(role.role)){await client.auth.signOut();throw new Error('Akun ini belum terdaftar sebagai Owner/Admin.');}isAdmin=true;loginView.hidden=true;dashView.hidden=false;$('tm-admin-email').textContent=user.email||'Owner/Admin';await fetchCms();fillEditor();fillGroupEditor();renderGalleryAdmin();}
+ $('tm-password-login').addEventListener('click',async()=>{
+  const email=$('tm-login-email').value.trim(),password=$('tm-login-password').value;
+  if(!email||!password){status('tm-login-status','Masukkan email dan password.');return;}
+  const btn=$('tm-password-login');btn.disabled=true;status('tm-login-status','Memeriksa akun...');
+  try{
+   const {error}=await client.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   status('tm-login-status','Login berhasil. Memeriksa hak akses Owner/Admin...');
+   await checkAdmin();
+  }catch(e){status('tm-login-status','Login gagal: '+(e.message||'Kesalahan tidak diketahui'));}
+  finally{btn.disabled=false;}
+ });
+ $('tm-send-link').addEventListener('click',async()=>{
+  const email=$('tm-login-email').value.trim();if(!email){status('tm-login-status','Masukkan email terlebih dahulu.');return;}
+  const btn=$('tm-send-link');btn.disabled=true;status('tm-login-status','Mengirim tautan login...');
+  try{
+   const {error}=await client.auth.signInWithOtp({email,options:{emailRedirectTo:new URL('/',window.location.origin).href}});
+   if(error)throw error;
+   status('tm-login-status','Permintaan terkirim. Periksa Inbox, Spam, dan Promosi. Jika muncul rate limit, tunggu atau konfigurasi SMTP khusus di Supabase.');
+  }catch(e){status('tm-login-status','Gagal mengirim email: '+(e.message||String(e)));}
+  finally{btn.disabled=false;}
+ });
+ $('tm-logout').addEventListener('click',async()=>{await client.auth.signOut();isAdmin=false;loginView.hidden=false;dashView.hidden=true;status('tm-login-status','Kamu sudah logout.');});
+ client.auth.onAuthStateChange((_event)=>{setTimeout(()=>checkAdmin().catch(e=>status('tm-login-status',e.message)),0);});
+ $('tm-section-select').addEventListener('change',fillEditor);
+ function fillEditor(){const k=$('tm-section-select').value,sec=cms.sections[k]||{title:titles[k],items:[]};$('tm-section-title').value=sec.title||titles[k];$('tm-section-content').value=lines(sec.items);$('tm-section-help').textContent=(k==='discord'||k==='tiktok'||k==='tiktokStaff')?'Format setiap baris: Nama | URL. Untuk status tanpa tautan, tulis: Nama | Private':'Masukkan satu item per baris. Baris kosong akan diabaikan.';}
+ function fillGroupEditor(){const k=$('tm-group-select').value,cats=cms.groups[k]||[];const sel=$('tm-group-category-select'),prev=sel.value;sel.innerHTML=cats.map((c,i)=>'<option value="'+i+'">'+escapeHtml(c.name)+'</option>').join('');if(cats.length){sel.value=(prev!==''&&Number(prev)<cats.length)?prev:'0';const c=cats[Number(sel.value)]||cats[0];$('tm-group-name').value=c.name;$('tm-group-items').value=lines(c.items||[]);}else{$('tm-group-name').value='';$('tm-group-items').value='';}const gal=$('tm-gallery-category');if(gal)gal.innerHTML=(cms.groups.galleryGames||[]).map(c=>'<option value="'+escapeHtml(c.name)+'">'+escapeHtml(c.name)+'</option>').join('');}
+ $('tm-group-select').addEventListener('change',fillGroupEditor);$('tm-group-category-select').addEventListener('change',fillGroupEditor);$('tm-group-new').addEventListener('click',()=>{$('tm-group-category-select').value='';$('tm-group-name').value='';$('tm-group-items').value='';$('tm-group-name').focus();});
+ $('tm-group-save').addEventListener('click',async()=>{if(!isAdmin){status('tm-dashboard-status','Login Owner/Admin terlebih dahulu.');return;}const k=$('tm-group-select').value,name=$('tm-group-name').value.trim(),items=$('tm-group-items').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),idx=$('tm-group-category-select').value;if(!name){status('tm-dashboard-status','Isi nama kategori terlebih dahulu.');return;}if(!Array.isArray(cms.groups[k]))cms.groups[k]=[];const selected=Number(idx);const existing=cms.groups[k].findIndex(c=>c.name===name);const obj={name,items};if(idx!==''&&Number.isInteger(selected)&&selected>=0&&cms.groups[k][selected]){const oldName=cms.groups[k][selected].name;cms.groups[k][selected]=obj;if(k==='galleryGames'&&oldName!==name)cms.gallery=cms.gallery.map(g=>g.category===oldName?{...g,category:name}:g);}else if(existing>=0)cms.groups[k][existing]=obj;else cms.groups[k].push(obj);if(k==='tiktok')cms.sections.tiktok={title:'TIKTOK MOMOD',items};await saveCms('Kategori dan daftar berhasil disimpan.');fillGroupEditor();});
+ $('tm-group-delete').addEventListener('click',async()=>{if(!isAdmin)return;const k=$('tm-group-select').value,idx=Number($('tm-group-category-select').value);if(!Number.isInteger(idx)||idx<0||!cms.groups[k]?.[idx]){status('tm-dashboard-status','Pilih kategori yang ingin dihapus.');return;}const name=cms.groups[k][idx].name;if(!confirm('Hapus kategori '+name+'?'))return;cms.groups[k].splice(idx,1);await saveCms('Kategori berhasil dihapus.');fillGroupEditor();});
+ $('tm-save-section').addEventListener('click',async()=>{if(!isAdmin)return;const k=$('tm-section-select').value;cms.sections[k]={title:$('tm-section-title').value.trim()||titles[k],items:$('tm-section-content').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)};await saveCms('Bagian '+titles[k]+' berhasil disimpan.');});
+ $('tm-refresh').addEventListener('click',async()=>{try{await fetchCms();fillEditor();fillGroupEditor();renderGalleryAdmin();status('tm-dashboard-status','Data berhasil dimuat ulang.');}catch(e){status('tm-dashboard-status','Gagal memuat: '+e.message);}});
+ async function saveCms(msg){const {error}=await client.from(TABLE).upsert({content_key:'website',content:cms,updated_at:new Date().toISOString()},{onConflict:'content_key'});status('tm-dashboard-status',error?'Gagal menyimpan: '+error.message:msg);if(!error)renderAll();}
+ $('tm-upload-gallery').addEventListener('click',async()=>{
+  if(!isAdmin){status('tm-dashboard-status','Login sebagai Owner/Admin terlebih dahulu.');return;}
+  const files=[...($('tm-gallery-file').files||[])];
+  if(!files.length){status('tm-dashboard-status','Pilih minimal satu gambar.');return;}
+  const allowed=['image/jpeg','image/png','image/webp','image/gif'];
+  for(const file of files){
+   if(!allowed.includes(file.type)){status('tm-dashboard-status','Format tidak didukung: '+file.name+'. Gunakan JPG, PNG, WEBP, atau GIF.');return;}
+   if(file.size>5*1024*1024){status('tm-dashboard-status','File '+file.name+' melebihi 5 MB. Kompres gambar lalu coba lagi.');return;}
+  }
+  const btn=$('tm-upload-gallery');btn.disabled=true;
+  let uploaded=[];
+  try{
+   status('tm-dashboard-status','Menyiapkan upload '+files.length+' gambar...');
+   for(let i=0;i<files.length;i++){
+    const file=files[i];
+    const safe=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100)||'image';
+    const path='gallery/'+Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+safe;
+    status('tm-dashboard-status','Mengunggah '+(i+1)+'/'+files.length+': '+file.name);
+    const {error}=await client.storage.from(BUCKET).upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
+    if(error)throw new Error('Upload Storage gagal: '+error.message+'. Periksa bucket site-assets dan Storage Policies.');
+    const {data}=client.storage.from(BUCKET).getPublicUrl(path);
+    uploaded.push({path,url:data.publicUrl,caption:$('tm-gallery-caption').value.trim(),category:$('tm-gallery-category').value||'၊| 𝗥𝗼𝗯𝗹𝗼𝘅 |၊'});
+   }
+   const nextGallery=[...uploaded,...cms.gallery];
+   const {error:dbError}=await client.from(TABLE).upsert({content_key:'website',content:{...cms,gallery:nextGallery},updated_at:new Date().toISOString()},{onConflict:'content_key'});
+   if(dbError){
+    // Remove newly uploaded objects to avoid leaving orphaned files.
+    await client.storage.from(BUCKET).remove(uploaded.map(g=>g.path));
+    throw new Error('File berhasil diunggah tetapi data gallery gagal disimpan: '+dbError.message+'. Periksa tabel site_content dan izin RLS.');
+   }
+   cms.gallery=nextGallery;
+   $('tm-gallery-file').value='';
+   renderGalleryAdmin();
+   await fetchCms();fillGroupEditor();
+   renderGalleryAdmin();
+   status('tm-dashboard-status','Berhasil! '+uploaded.length+' gambar sudah tersimpan dan ditampilkan di gallery.');
+  }catch(e){status('tm-dashboard-status','Upload gagal: '+(e.message||String(e)));}
+  finally{btn.disabled=false;}
+ });
+ function renderGalleryAdmin(){$('tm-gallery-admin').innerHTML=cms.gallery.map((g,i)=>'<div class="tm-gallery-item"><img src="'+escapeHtml(g.url)+'" alt=""><div class="tm-admin-hint">'+escapeHtml(g.caption||'Tanpa caption')+'</div><button type="button" data-tm-delete="'+i+'">Hapus</button></div>').join('')||'<p class="tm-admin-hint">Belum ada gambar.</p>';}
+ $('tm-gallery-admin').addEventListener('click',async e=>{const b=e.target.closest('[data-tm-delete]');if(!b||!isAdmin)return;const i=Number(b.dataset.tmDelete),g=cms.gallery[i];if(!g)return;if(!confirm('Hapus gambar ini dari gallery?'))return;if(g.path){const {error}=await client.storage.from(BUCKET).remove([g.path]);if(error){status('tm-dashboard-status','Gagal menghapus file: '+error.message);return;}}cms.gallery.splice(i,1);await saveCms('Gambar berhasil dihapus.');renderGalleryAdmin();});
+ fetchCms().then(()=>{fillGroupEditor();}).catch(e=>console.warn('Tomodachi Made CMS:',e.message));
+ checkAdmin().catch(e=>console.warn('Tomodachi Made admin:',e.message));
+})();
+</script>
+
+
+<!-- TOMODACHI MADE RED x BLUE DESIGN UPDATE -->
+<style id="tm-redblue-redesign">
+:root{
+  color-scheme:dark;
+  --p:#ff344f;
+  --q:#3f8cff;
+  --bg:#070b16;
+  --panel:#10182a;
+  --txt:#f4f7ff;
+  --tm-red:#ff344f;
+  --tm-blue:#3f8cff;
+  --tm-muted:#b8c7e3;
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:#070b16!important;
+  color:#f4f7ff!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  line-height:1.55;
+}
+body:before{
+  filter:hue-rotate(28deg) saturate(.82) brightness(.64);
+}
+button,input,textarea,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #69a8ff!important;outline-offset:3px}
+header{
+  background:rgba(7,11,22,.91)!important;
+  border-bottom:1px solid rgba(63,140,255,.55)!important;
+  box-shadow:0 8px 30px rgba(0,0,0,.22);
+}
+.wrap{width:min(1120px,94%)}
+.nav{padding:16px 0}
+.brand{
+  color:#f4f7ff!important;
+  font-style:normal!important;
+  letter-spacing:.025em;
+  text-shadow:0 0 18px rgba(255,52,79,.5),0 0 28px rgba(63,140,255,.4)!important;
+}
+nav a,.join{
+  border:1px solid rgba(111,157,231,.55)!important;
+  background:rgba(15,24,43,.8);
+  color:#f4f7ff!important;
+  border-radius:12px!important;
+  padding:10px 14px!important;
+  font-size:.88rem!important;
+  transition:transform .18s ease,border-color .18s ease,background .18s ease;
+}
+nav a:hover{border-color:var(--tm-blue)!important;background:rgba(36,72,124,.35);transform:translateY(-2px)}
+nav .join,.join{
+  background:linear-gradient(110deg,#d91f42,#1d63d7)!important;
+  border-color:rgba(255,255,255,.3)!important;
+  box-shadow:0 8px 22px rgba(37,99,235,.2);
+}
+.hero{min-height:400px;padding:54px 10px}
+.heroBox{
+  position:relative;
+  overflow:hidden;
+  width:min(850px,100%);
+  padding:clamp(26px,5vw,48px) clamp(18px,4vw,40px)!important;
+  border:1px solid rgba(100,155,255,.65)!important;
+  border-radius:28px!important;
+  background:linear-gradient(125deg,rgba(42,12,28,.93),rgba(9,22,47,.95) 60%,rgba(12,32,61,.94))!important;
+  box-shadow:0 18px 60px rgba(0,0,0,.34),-8px 0 35px rgba(255,52,79,.12),8px 0 35px rgba(63,140,255,.18)!important;
+}
+.heroBox:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,52,79,.12),transparent 42%,rgba(63,140,255,.16));
+}
+.heroBox>*{position:relative}
+.kicker{color:#9bc5ff!important;letter-spacing:.2em!important}
+h1{
+  text-shadow:0 0 16px rgba(255,52,79,.32),0 0 34px rgba(63,140,255,.24)!important;
+  letter-spacing:-.045em;
+}
+h1 span{
+  color:#75b2ff!important;
+  text-shadow:0 0 22px rgba(63,140,255,.52)!important;
+}
+.hero p{color:#d9e4fa!important}
+h2.heading{
+  color:#f4f7ff!important;
+  text-shadow:0 0 18px rgba(63,140,255,.3)!important;
+  letter-spacing:.16em!important;
+}
+.shell{
+  border:1px solid rgba(63,140,255,.56)!important;
+  border-radius:26px!important;
+  padding:clamp(12px,2.2vw,22px)!important;
+  background:linear-gradient(145deg,rgba(13,20,37,.97),rgba(11,14,26,.96))!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.24),0 0 28px rgba(63,140,255,.08)!important;
+}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px!important}
+.menu{
+  min-width:0;
+  min-height:122px!important;
+  border:1px solid rgba(92,143,220,.5)!important;
+  border-radius:18px!important;
+  background:linear-gradient(135deg,rgba(42,17,31,.96),rgba(13,25,47,.98) 65%,rgba(12,19,35,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.04),0 10px 24px rgba(0,0,0,.16)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.menu:nth-child(odd){border-left:2px solid rgba(255,52,79,.78)!important}
+.menu:nth-child(even){border-left:2px solid rgba(63,140,255,.78)!important}
+.menu:hover{
+  transform:translateY(-4px)!important;
+  border-color:#7db3ff!important;
+  box-shadow:0 14px 30px rgba(20,72,153,.2),0 0 20px rgba(255,52,79,.08)!important;
+}
+.ico{
+  border:1px solid rgba(115,169,255,.9)!important;
+  background:linear-gradient(145deg,rgba(255,52,79,.18),rgba(63,140,255,.24))!important;
+  box-shadow:0 0 0 4px rgba(63,140,255,.07),0 0 18px rgba(63,140,255,.16)!important;
+}
+.menu b{font-size:.9rem!important;letter-spacing:.015em}
+.menu small{color:#b8c7e3!important;font-size:.76rem!important;line-height:1.4}
+.arr{color:#8dbbff!important}
+.invite{
+  border:1px solid rgba(89,144,227,.56)!important;
+  background:linear-gradient(110deg,rgba(43,17,31,.95),rgba(11,24,46,.97))!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.18)!important;
+}
+.mark{
+  border:1px solid #5c9bff!important;
+  background:linear-gradient(135deg,rgba(255,52,79,.15),rgba(63,140,255,.22));
+  box-shadow:0 0 22px rgba(63,140,255,.12);
+}
+.invite h3{color:#e9f1ff!important}
+.invite p{color:#cfdbf1}
+.cta{
+  background:linear-gradient(110deg,#d91f42,#1d63d7)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:12px!important;
+  box-shadow:0 8px 22px rgba(25,85,191,.2);
+}
+.features{
+  background:rgba(11,19,35,.94)!important;
+  border:1px solid rgba(78,130,210,.5)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.18);
+}
+.features span{color:#d7e5ff!important}
+footer{
+  border-top:1px solid rgba(63,140,255,.42)!important;
+  background:#060a13!important;color:#aebed8!important;
+}
+footer b{color:#8ebdff!important}
+.modal{
+  background:rgba(2,5,12,.8)!important;
+  backdrop-filter:blur(12px);
+}
+.dialog{
+  background:linear-gradient(145deg,#211321,#0b172a 72%)!important;
+  border:1px solid rgba(94,157,255,.7)!important;
+  border-radius:22px!important;
+  box-shadow:0 24px 80px rgba(0,0,0,.52),0 0 28px rgba(63,140,255,.13)!important;
+}
+.dhead{
+  background:linear-gradient(100deg,rgba(105,20,42,.85),rgba(15,46,91,.95))!important;
+  border-bottom:1px solid rgba(92,151,235,.5)!important;
+}
+.dhead h2{color:#f4f7ff!important}
+.close{
+  border:1px solid rgba(111,169,255,.7)!important;
+  background:linear-gradient(120deg,#bd233e,#1b5ac0)!important;
+}
+.dbody{color:#eaf1ff}
+.list li,.note,.block{
+  border-color:rgba(87,141,221,.4)!important;
+  background:rgba(11,22,42,.85)!important;
+  border-radius:12px!important;
+}
+.list li:before{color:#ff6075!important}
+.list a{color:#8dbbff!important}
+.sub{color:#ff8494!important}
+.empty{color:#bdcce5!important}
+#tm-admin-launch{
+  border:1px solid rgba(255,255,255,.35)!important;
+  border-radius:14px!important;
+  padding:12px 17px!important;
+  background:linear-gradient(110deg,#d91f42,#1d63d7)!important;
+  color:white!important;
+  box-shadow:0 10px 30px rgba(20,65,145,.35)!important;
+  transition:transform .18s ease,filter .18s ease;
+}
+#tm-admin-launch:hover{transform:translateY(-2px);filter:brightness(1.1)}
+#tm-admin-overlay{
+  background:rgba(3,7,16,.9)!important;
+  color:#f4f7ff!important;
+  backdrop-filter:blur(14px)!important;
+  padding:clamp(8px,2vw,22px)!important;
+}
+.tm-admin-card{
+  width:min(820px,100%)!important;
+  margin:clamp(8px,2vh,24px) auto!important;
+  padding:clamp(15px,3vw,26px)!important;
+  border:1px solid rgba(92,151,255,.65)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,#211321,#0b172a 75%)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.45),-8px 0 28px rgba(255,52,79,.08),8px 0 28px rgba(63,140,255,.1)!important;
+  color:#f4f7ff!important;
+}
+.tm-admin-card h2,.tm-admin-card h3{
+  color:#f4f7ff!important;
+  text-shadow:0 0 16px rgba(63,140,255,.18);
+}
+.tm-admin-card label{color:#d8e6ff!important}
+.tm-admin-card input,.tm-admin-card textarea,.tm-admin-card select{
+  width:100%;max-width:100%;
+  background:#080f1e!important;
+  color:#f4f7ff!important;
+  border:1px solid rgba(100,155,255,.55)!important;
+  border-radius:12px!important;
+  padding:12px 13px!important;
+  min-height:44px;
+}
+.tm-admin-card textarea{min-height:160px;line-height:1.6}
+.tm-admin-card input[type=file]{padding:9px}
+.tm-admin-actions{gap:9px!important}
+.tm-admin-actions button,.tm-admin-card button{
+  background:linear-gradient(110deg,#c91f40,#1c5ec7)!important;
+  color:white!important;
+  border:1px solid rgba(255,255,255,.26)!important;
+  border-radius:12px!important;
+  padding:11px 15px!important;
+  min-height:42px;
+  transition:filter .15s ease,transform .15s ease;
+}
+.tm-admin-actions button:hover,.tm-admin-card button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.tm-admin-actions .secondary{background:#14213a!important;border-color:rgba(102,155,242,.5)!important}
+.tm-admin-hint{color:#b8c7e3!important;font-size:.82rem!important;line-height:1.6!important}
+.tm-admin-status{
+  background:#080f1e!important;
+  color:#dbe8ff!important;
+  border:1px solid rgba(86,137,216,.32);
+  border-radius:12px!important;
+  padding:12px!important;
+  overflow-wrap:anywhere;
+}
+.tm-gallery-grid,.tm-public-gallery{grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))!important;gap:12px!important}
+.tm-gallery-item{
+  background:#0a1426!important;
+  border:1px solid rgba(83,139,224,.45)!important;
+  border-radius:14px!important;
+  padding:9px!important;
+}
+.tm-gallery-item img,.tm-public-gallery img{border-radius:10px!important}
+.tm-public-gallery figure{
+  background:#0a1426!important;
+  border:1px solid rgba(83,139,224,.45)!important;
+  border-radius:14px!important;
+  padding:9px!important;
+}
+#tm-admin-overlay hr{border-top-color:rgba(87,141,221,.4)!important}
+@media(max-width:760px){
+  .wrap{width:min(100% - 24px,1120px)}
+  .nav{align-items:center}
+  nav{width:100%;gap:7px}
+  nav a,.join{padding:9px 11px!important}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .invite{align-items:flex-start}
+  .cta{margin-left:0}
+  .hero{min-height:330px;padding:30px 0}
+}
+@media(max-width:480px){
+  .wrap{width:calc(100% - 20px)}
+  .nav{padding:12px 0}
+  .brand{font-size:1.18rem!important}
+  nav a,.join{font-size:.78rem!important;padding:8px 10px!important}
+  .hero{min-height:unset;padding:25px 0}
+  .heroBox{padding:26px 15px!important;border-radius:21px!important}
+  .kicker{font-size:.66rem!important;letter-spacing:.12em!important}
+  h1{font-size:clamp(2.25rem,12vw,3.6rem)!important}
+  .hero p{font-size:.94rem}
+  h2.heading{font-size:1rem!important;line-height:1.5}
+  .shell{padding:9px!important;border-radius:19px!important}
+  .grid{gap:9px!important}
+  .menu{min-height:132px!important;padding:11px!important;gap:8px!important}
+  .ico{width:42px!important;height:42px!important;flex-basis:42px!important;font-size:1.25rem!important}
+  .menu b{font-size:.73rem!important;line-height:1.35}
+  .menu small{font-size:.66rem!important}
+  .arr{right:9px!important;top:9px!important}
+  .invite{padding:15px!important;gap:11px!important}
+  .invite p{font-size:.82rem}
+  .mark{width:50px!important;height:50px!important;flex-basis:50px!important;font-size:1.5rem!important}
+  .features span{min-width:100px}
+  #tm-admin-launch{right:10px!important;bottom:10px!important;padding:11px 13px!important}
+  #tm-admin-overlay{padding:6px!important}
+  .tm-admin-card{padding:13px!important;margin:5px auto!important;border-radius:17px!important}
+  .tm-admin-card h2{font-size:1.2rem}
+  .tm-admin-actions{display:flex;flex-direction:column;align-items:stretch}
+  .tm-admin-actions button{width:100%}
+  .tm-gallery-grid,.tm-public-gallery{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+</style>
+
+<style id="tm-redblue-categories">
+:root{--tm-red:#ff234b;--tm-blue:#168cff;--tm-ink:#03050d;--tm-card:#080d1c;--tm-white:#f7faff}
+body{background:#03050d!important;color:#f7faff!important}
+body:before{filter:hue-rotate(0deg) saturate(1.25) brightness(.48)!important;opacity:.95}
+header{background:rgba(3,5,13,.94)!important;border-bottom:2px solid transparent!important;border-image:linear-gradient(90deg,#168cff,#111827,#ff234b) 1!important;backdrop-filter:blur(16px)}
+.brand{font-weight:900!important;color:#fff!important;text-shadow:0 0 12px #168cff99,0 0 18px #ff234b66!important}
+nav a,nav .join{border:1px solid #263c68!important;background:#080d1c!important;border-radius:999px!important;box-shadow:0 0 12px #168cff20}
+nav a:hover,nav a:focus{border-color:#ff234b!important;box-shadow:0 0 18px #ff234b55}
+nav .join,.join,.cta{background:linear-gradient(110deg,#075bd8,#ff234b)!important;border:1px solid #fff5!important;box-shadow:0 0 20px #168cff35,0 0 20px #ff234b25!important}
+.heroBox,.shell,.invite,.features,.menu,.modal .box,.modal>div,.tm-admin-card{background:linear-gradient(145deg,#060b19f5,#100711f5)!important;border-color:#254b9a!important;box-shadow:0 0 0 1px #ff234b30,0 0 24px #075bd826!important}
+.heroBox{position:relative;overflow:hidden;border:1px solid #2e8bff!important;border-radius:24px!important;min-height:340px;background-image:linear-gradient(90deg,#03050df2 0%,#03050dc9 42%,#03050d30 100%),url('./tomodachi-character.webp')!important;background-size:cover!important;background-position:center right!important}
+.heroBox:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,#168cff16,transparent 44%,#ff234b16)}
+h1 span,.heading,.sub{color:#ff4c69!important;text-shadow:0 0 18px #ff234b55}
+.heading{border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#168cff,#ff234b) 1}
+.grid{gap:14px!important}
+.menu{position:relative;overflow:hidden;border:1px solid #1e74e8!important;border-radius:18px!important;transition:transform .18s,border-color .18s,box-shadow .18s}
+.menu:nth-child(even){border-color:#d82c58!important}
+.menu:hover{transform:translateY(-3px);box-shadow:0 0 22px #168cff35!important}
+.menu:nth-child(even):hover{box-shadow:0 0 22px #ff234b35!important}
+.menu .ico{filter:drop-shadow(0 0 8px #168cff99)}
+footer{border-top:2px solid #168cff;background:#03050d!important}
+.modal{backdrop-filter:blur(12px)!important}
+.modal>div{border:1px solid #287fff!important;border-radius:20px!important;box-shadow:0 0 32px #168cff30,0 0 22px #ff234b20!important}
+.modal .close{background:linear-gradient(110deg,#075bd8,#ff234b)!important}
+.tm-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.tm-category-card{position:relative;display:flex;align-items:center;gap:10px;min-height:72px;padding:14px 12px;text-align:left;color:#fff;background:linear-gradient(125deg,#07132c,#110711)!important;border:1px solid #168cff!important;border-radius:14px;box-shadow:inset 0 0 14px #168cff12,0 0 12px #168cff15;cursor:pointer;overflow-wrap:anywhere}
+.tm-category-card:nth-child(even){border-color:#ff234b!important;box-shadow:inset 0 0 14px #ff234b12,0 0 12px #ff234b15}
+.tm-category-icon{display:grid;place-items:center;flex-shrink:0;width:36px;height:36px;border-radius:10px;background:#0a2c60;color:#a8d7ff;font-size:23px}
+.tm-category-card:nth-child(even) .tm-category-icon{background:#5b1025;color:#ffc0cf}
+.tm-category-card b{font-size:13px;line-height:1.4;flex:1}
+.tm-category-arrow{font-size:20px;color:#70b7ff}.tm-category-card:nth-child(even) .tm-category-arrow{color:#ff6680}
+.tm-back{border:1px solid #168cff;background:#071a38;color:#fff;border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.tm-discord-card{text-align:center;padding:18px 10px}.tm-discord-mark{font-size:52px;color:#70b7ff;text-shadow:0 0 22px #168cff}.tm-discord-card h3{overflow-wrap:anywhere;color:#fff}.tm-discord-card .cta{display:inline-block;margin-top:12px}
+.tm-public-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.tm-public-gallery figure{margin:0;min-width:0;background:#080d1c;border:1px solid #168cff;border-radius:12px;overflow:hidden}.tm-public-gallery figure:nth-child(even){border-color:#ff234b}.tm-public-gallery img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}.tm-public-gallery figcaption{padding:8px;font-size:12px;overflow-wrap:anywhere}
+#tm-admin-launch{background:linear-gradient(110deg,#075bd8,#ff234b)!important;border-color:#a8d7ff!important;box-shadow:0 0 22px #168cff50!important}
+#tm-admin-overlay{background:#02040df2!important}
+.tm-admin-card{background:linear-gradient(145deg,#071226,#100711)!important;border:1px solid #168cff!important;border-radius:20px!important;box-shadow:0 0 28px #168cff30,0 0 24px #ff234b20!important}
+.tm-admin-card h2,.tm-admin-card h3{color:#eaf4ff!important}.tm-admin-card label{color:#c9ddff!important}.tm-admin-card input,.tm-admin-card textarea,.tm-admin-card select{background:#030711!important;border:1px solid #2c6ac1!important;color:#fff!important;border-radius:10px!important}.tm-admin-card button{background:linear-gradient(110deg,#075bd8,#d91f42)!important;border:1px solid #ffffff35!important;border-radius:10px!important;color:#fff!important}.tm-admin-card button.secondary{background:#0b1428!important;border-color:#34547f!important}
+@media(max-width:600px){.heroBox{min-height:300px;background-position:60% center!important;background-image:linear-gradient(180deg,#03050de8 0%,#03050d9c 55%,#03050d35 100%),url('./tomodachi-character.webp')!important}.wrap{width:94%!important}.nav{gap:8px!important}.brand{font-size:1.08rem!important}nav{gap:6px!important}nav a{padding:8px 10px!important;font-size:.78rem!important}.heroBox{padding:24px 14px!important}.heroBox h1{font-size:clamp(2rem,9vw,3.3rem)!important}.tm-category-grid{gap:8px}.tm-category-card{padding:10px 8px;min-height:70px;gap:7px}.tm-category-card b{font-size:11px}.tm-category-icon{width:30px;height:30px;font-size:19px}.tm-public-gallery{gap:8px}.tm-admin-card{padding:14px!important}}
+@media(min-width:760px){.tm-category-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tm-public-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+
+
+<style id="tm-full-redesign-v2">
+:root{--tm-red:#ff234b;--tm-blue:#168cff;--tm-black:#03050d;--tm-panel:#070b18;--tm-text:#f5f8ff}
+html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0!important;background:#03050d!important;color:var(--tm-text)!important;font-family:Inter,Arial,sans-serif!important;padding-bottom:74px;overflow-x:hidden}
+body:before{background:linear-gradient(180deg,rgba(2,4,13,.83),rgba(2,4,13,.97)),url('./tomodachi-character.webp') center/cover fixed!important;filter:saturate(1.2)!important;opacity:.22!important}
+.tm-topbar{position:sticky;top:0;z-index:25;background:rgba(3,5,13,.96)!important;border-bottom:2px solid transparent!important;border-image:linear-gradient(90deg,var(--tm-blue),#141a2c,var(--tm-red)) 1!important;backdrop-filter:blur(16px)}
+.tm-top-inner{width:min(1240px,96%);min-height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 0}
+.tm-brand{display:flex;align-items:center;gap:9px;color:white;text-decoration:none;font-size:clamp(1rem,2vw,1.45rem);font-weight:900;font-style:italic;white-space:nowrap}.tm-brand img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 8px #168cff88)}.tm-brand em,.tm-footer-brand em{font-style:italic;color:var(--tm-red)}
+.tm-topnav{display:flex;align-items:center;justify-content:flex-end;gap:8px;width:auto!important}.tm-topnav a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:#f7faff;border:1px solid #24375e;background:#080d1c;border-radius:999px;padding:10px 15px;font-weight:700;font-size:.86rem;white-space:nowrap}.tm-topnav a.active{background:linear-gradient(110deg,#b9082b,#12172a);border-color:#ff234b;box-shadow:0 0 16px #ff234b33}.tm-topnav .tm-nav-discord{background:linear-gradient(110deg,#075bd8,#ff234b);border-color:#ffffff40}
+.tm-home{width:min(1240px,96%)!important;margin:0 auto!important;padding:0 0 18px!important}.tm-hero-banner{height:clamp(300px,43vw,570px);position:relative;overflow:hidden;margin:0 calc((100vw - min(1240px,96vw))/ -2);background:#040713;border-bottom:2px solid #1b6eff;isolation:isolate}.tm-hero-art{position:absolute;inset:0;background-image:url('./tomodachi-character.webp');background-size:cover;background-position:center 42%;filter:saturate(1.2);z-index:-2}.tm-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,#02040cf5 0%,#02040cbf 37%,#02040c24 76%),linear-gradient(0deg,#03050d 0%,transparent 35%,#03050d2e 100%);z-index:-1}.tm-hero-copy{position:absolute;left:max(4vw,calc((100vw - 1200px)/2));top:50%;transform:translateY(-50%);width:min(46%,540px);padding:18px 0}.tm-crown{font-size:clamp(2.3rem,5vw,4.6rem);line-height:1;color:#fff;text-shadow:0 0 18px #168cff,0 0 24px #ff234b}.tm-hero-copy h1{font-size:clamp(2.8rem,7vw,6.4rem)!important;line-height:.92!important;letter-spacing:-.055em!important;font-weight:1000;margin:12px 0 18px!important;color:#fff!important;text-shadow:0 4px 0 #15172a,0 0 18px #168cff66!important}.tm-hero-copy h1 em{font-style:italic;color:var(--tm-red);text-shadow:0 0 22px #ff234b66!important}.tm-hero-copy p{font-weight:800;font-style:italic;font-size:clamp(1rem,2.4vw,1.6rem);margin:0;color:#fff}.tm-hero-line{margin-top:18px;width:80%;height:4px;background:linear-gradient(90deg,var(--tm-blue),#fff,var(--tm-red));transform:skewX(-25deg);box-shadow:0 0 15px #168cff88}
+.tm-profile-strip{position:relative;display:flex;align-items:center;gap:18px;margin:-2px 0 25px;padding:18px 22px;background:linear-gradient(110deg,#060b19f5,#080914f8 65%,#180711f5);border:1px solid #1b6eff;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--tm-blue),#111827,var(--tm-red)) 1;box-shadow:0 12px 34px #0008}.tm-profile-avatar{width:100px;height:100px;flex:0 0 100px;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--tm-blue),#fff,var(--tm-red));box-shadow:0 0 20px #168cff55,0 0 18px #ff234b44}.tm-profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}.tm-profile-copy{min-width:0;flex:1}.tm-profile-copy h2{font-size:clamp(1.2rem,2.5vw,1.8rem);margin:0 0 3px;color:#fff}.tm-verified{display:inline-grid;place-items:center;background:#168cff;color:white;border-radius:50%;font-size:.75rem;width:20px;height:20px;vertical-align:middle}.tm-profile-copy p{margin:0 0 7px;color:#e5edff}.tm-profile-copy small{color:#aabbd9}.tm-profile-copy small i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#16f779;margin-right:6px;box-shadow:0 0 8px #16f779}.tm-profile-copy small b{padding:0 5px}.tm-start-btn{display:flex;align-items:center;gap:10px;justify-content:center;padding:14px 19px;text-decoration:none;color:#fff;font-weight:900;white-space:nowrap;border-radius:13px;background:linear-gradient(105deg,#075bd8,#060b19 48%,#d90b38);border:2px solid #328aff;box-shadow:0 0 18px #168cff44,0 0 15px #ff234b33}.tm-start-btn span{font-size:1.2rem}.tm-start-btn b{font-size:1.5rem}
+.tm-feature-section,.tm-news-section,.tm-extra-section{margin:24px 0 30px}.tm-section-heading{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:5px 10px 10px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--tm-blue),#111827,var(--tm-red)) 1}.tm-heading-icon{font-size:clamp(1.8rem,4vw,3rem);color:#fff;text-shadow:0 0 14px #168cff}.tm-section-heading h2{margin:0!important;font-size:clamp(1.45rem,3vw,2.5rem)!important;font-weight:1000;letter-spacing:-.035em;color:white!important}.tm-section-heading h2 em{font-style:italic;color:var(--tm-red)!important}.tm-heading-line{height:8px;flex:1;background:linear-gradient(90deg,var(--tm-blue),#168cff 60%,var(--tm-red));clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
+.tm-main-features{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tm-feature-card{position:relative;display:flex;align-items:center;gap:16px;min-height:120px;min-width:0;padding:18px 20px;text-align:left;color:white;background:linear-gradient(115deg,#07152e,#03050d 68%,#0b0b18);border:2px solid var(--tm-blue);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:inset 0 0 22px #168cff18,0 0 14px #168cff18;transition:transform .2s,box-shadow .2s}.tm-feature-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,#168cff18,transparent 42%,#fff0 65%)}.tm-feature-card.tm-red{border-color:var(--tm-red);background:linear-gradient(115deg,#170711,#03050d 68%,#160713);box-shadow:inset 0 0 22px #ff234b18,0 0 14px #ff234b18}.tm-feature-card:hover{transform:translateY(-3px);box-shadow:0 0 24px #168cff55}.tm-feature-card.tm-red:hover{box-shadow:0 0 24px #ff234b55}.tm-feature-symbol{position:relative;display:grid;place-items:center;flex:0 0 68px;height:68px;border-radius:16px;background:linear-gradient(135deg,#075bd8,#07152e);font-size:2.6rem;color:#eaf5ff;text-shadow:0 0 15px #168cff;box-shadow:0 0 14px #168cff55}.tm-red .tm-feature-symbol{background:linear-gradient(135deg,#d90b38,#180711);text-shadow:0 0 15px #ff234b;box-shadow:0 0 14px #ff234b55}.tm-feature-copy{display:flex;flex-direction:column;gap:6px;min-width:0;position:relative}.tm-feature-copy b{font-size:clamp(.9rem,1.7vw,1.2rem);font-weight:1000;line-height:1.2}.tm-feature-copy small{font-size:.9rem;color:#c4d2ec;line-height:1.35}.tm-feature-arrow{margin-left:auto;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#075bd8;color:white;font-size:1.7rem;line-height:1;box-shadow:0 0 12px #168cff77}.tm-red .tm-feature-arrow{background:#d90b38;box-shadow:0 0 12px #ff234b77}
+.tm-news-heading{border:0}.tm-news-heading a{margin-left:auto;color:#fff;text-decoration:none;border:1px solid var(--tm-red);border-radius:999px;padding:9px 14px;white-space:nowrap;font-size:.86rem;font-weight:800}.tm-news-card{display:grid;grid-template-columns:minmax(180px,32%) 1fr;gap:20px;padding:14px;background:linear-gradient(110deg,#060b19,#080811 70%,#170711);border:2px solid transparent;border-image:linear-gradient(100deg,var(--tm-blue),#1a2341,var(--tm-red)) 1;box-shadow:0 0 22px #0008}.tm-news-art{min-height:160px;overflow:hidden;border:2px solid var(--tm-blue);border-radius:13px;background:#050813}.tm-news-art img{display:block;width:100%;height:100%;min-height:160px;object-fit:cover;object-position:center;filter:drop-shadow(0 0 8px #168cff44)}.tm-news-copy{align-self:center}.tm-news-tag{display:inline-block;padding:5px 10px;background:linear-gradient(90deg,#d90b38,#a20c2b);border-radius:6px;font-size:.78rem;font-weight:900}.tm-news-copy h3{font-size:clamp(1rem,2vw,1.4rem);margin:9px 0;color:white}.tm-news-copy p{margin:0 0 10px;color:#d1d9e9;line-height:1.5}.tm-news-copy small{color:#93bfff}.tm-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tm-extra-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:145px;padding:16px;text-align:left;color:#fff;background:linear-gradient(140deg,#07152b,#070811 70%,#160711);border:1px solid #1e74e8;border-radius:15px;cursor:pointer}.tm-extra-card:nth-child(even){border-color:#d82c58}.tm-extra-card>span{display:grid;place-items:center;width:44px;height:44px;border:1px solid #168cff;border-radius:50%;background:#091d3b;font-size:1.5rem}.tm-extra-card:nth-child(even)>span{border-color:#ff234b;background:#2a0914}.tm-extra-card>b{font-size:.9rem}.tm-extra-card>small{color:#aebfdb}.tm-extra-card>i{position:absolute;right:14px;top:12px;font-size:1.6rem;color:#7db9ff;font-style:normal}.tm-extra-card:nth-child(even)>i{color:#ff728a}
+.invite{display:flex;align-items:center;gap:18px;margin:28px 0 16px!important;padding:20px!important;border:1px solid #2459a4!important;border-radius:18px!important;background:linear-gradient(105deg,#06152c,#080811 70%,#180711)!important}.mark{width:68px!important;height:68px!important;flex:0 0 68px!important;border-radius:50%!important;overflow:hidden;padding:3px!important;background:linear-gradient(135deg,var(--tm-blue),var(--tm-red))!important}.mark img{width:100%;height:100%;object-fit:cover;border-radius:50%}.invite h3{margin-top:0}.invite .cta{white-space:nowrap}.features{display:flex;justify-content:space-around;gap:10px;padding:16px!important;border:1px solid #253d65!important;border-radius:14px!important;background:#060a14!important}.features span{min-width:0;text-align:center;line-height:1.6;color:#c8d8f4!important}footer{padding:28px 15px!important;text-align:center;border-top:2px solid transparent!important;border-image:linear-gradient(90deg,var(--tm-blue),#141a2c,var(--tm-red)) 1!important;background:#03050d!important;color:#aebed8!important;line-height:1.6}.tm-footer-brand{font-size:1.2rem;color:#fff!important}
+.tm-bottom-nav{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:24;width:min(700px,calc(100% - 20px));padding:8px 10px;align-items:center;justify-content:space-around;gap:4px;background:rgba(3,6,17,.96);border:1px solid #1c64d7;border-bottom:2px solid var(--tm-red);border-radius:18px;box-shadow:0 0 22px #000b,0 0 18px #168cff22;backdrop-filter:blur(15px)}.tm-bottom-nav a,.tm-bottom-nav button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;text-decoration:none;color:#9fcaff;background:transparent;border:0;font:inherit;padding:4px 2px}.tm-bottom-nav span{font-size:1.45rem;line-height:1.1}.tm-bottom-nav b{font-size:.68rem;color:#f2f6ff}.tm-bottom-nav .selected{background:linear-gradient(110deg,#075bd8,#a70c32);border-radius:10px;color:white}.tm-bottom-nav .selected b{color:white}
+/* Admin, category editor, login and upload components retain their existing IDs and behavior. */
+#tm-admin-launch{z-index:26!important;background:linear-gradient(110deg,#075bd8,#ff234b)!important;border:1px solid #ffffff55!important;border-radius:14px!important;box-shadow:0 0 20px #168cff55!important}#tm-admin-overlay{z-index:50!important}.tm-admin-card{max-height:calc(100dvh - 24px);overflow:auto}
+@media(min-width:1000px){.tm-hero-banner{height:500px}.tm-hero-art{background-position:center 36%}.tm-feature-card{min-height:135px}.tm-extra-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){body{padding-bottom:82px}.tm-top-inner{width:94%;flex-wrap:wrap;gap:7px;padding:8px 0}.tm-brand img{width:34px;height:34px}.tm-topnav{width:100%!important;justify-content:flex-start;gap:6px;overflow-x:auto;padding:2px 0 5px}.tm-topnav a{padding:8px 11px;font-size:.77rem}.tm-hero-banner{height:350px;margin:0 -3.2vw}.tm-hero-art{background-position:61% center}.tm-hero-shade{background:linear-gradient(90deg,#02040ce8 0%,#02040c8c 60%,#02040c24),linear-gradient(0deg,#03050d 0%,transparent 45%)}.tm-hero-copy{left:5%;width:62%}.tm-hero-copy h1{font-size:clamp(2.5rem,10vw,4.5rem)!important}.tm-profile-strip{padding:13px;gap:12px;flex-wrap:wrap}.tm-profile-avatar{width:70px;height:70px;flex-basis:70px}.tm-profile-copy{flex-basis:calc(100% - 90px)}.tm-profile-copy small{font-size:.72rem}.tm-start-btn{width:100%;padding:11px}.tm-main-features{gap:9px}.tm-feature-card{min-height:126px;padding:12px 10px;gap:9px;border-radius:14px;flex-wrap:wrap}.tm-feature-symbol{width:45px;height:45px;flex-basis:45px;font-size:1.8rem;border-radius:11px}.tm-feature-copy{width:calc(100% - 60px);flex:1}.tm-feature-copy b{font-size:.78rem}.tm-feature-copy small{font-size:.7rem}.tm-feature-arrow{position:absolute;right:9px;top:9px;width:24px;height:24px;flex-basis:24px;font-size:1.25rem}.tm-news-card{grid-template-columns:1fr;gap:12px}.tm-news-art{height:180px;min-height:0}.tm-news-art img{min-height:0;max-height:180px}.tm-extra-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.tm-extra-card{min-height:132px;padding:12px}.tm-extra-card>b{font-size:.78rem}.tm-extra-card>small{font-size:.7rem}.invite{align-items:flex-start;flex-wrap:wrap}.invite .cta{margin-left:0}.features{flex-wrap:wrap}.features span{flex:1 1 35%;font-size:.82rem}.tm-bottom-nav{display:flex}.tm-hero-banner,.tm-home{max-width:100%}}
+@media(max-width:420px){.tm-topnav a{padding:8px 9px;font-size:.72rem}.tm-topnav a span{display:inline}.tm-hero-banner{height:310px}.tm-hero-copy{width:68%}.tm-hero-copy h1{font-size:2.6rem!important}.tm-section-heading{gap:8px}.tm-section-heading h2{font-size:1.3rem!important}.tm-heading-icon{font-size:1.7rem}.tm-news-heading a{font-size:.72rem;padding:8px 9px}.tm-feature-card{min-height:116px}.tm-feature-copy small{font-size:.65rem}.tm-extra-card>span{width:38px;height:38px;font-size:1.25rem}}
+@media(min-width:761px){.tm-bottom-nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+</style>
+<script>
+// Tombol Admin tetap membuka panel meskipun inisialisasi Supabase gagal.
+document.addEventListener('DOMContentLoaded',function(){
+ var b=document.getElementById('tm-bottom-admin'),a=document.getElementById('tm-admin-launch'),o=document.getElementById('tm-admin-overlay'),c=document.getElementById('tm-admin-close');
+ function openAdmin(){if(o){o.classList.add('open');o.setAttribute('aria-hidden','false');}}
+ if(a)a.addEventListener('click',openAdmin);
+ if(b)b.addEventListener('click',openAdmin);
+ if(c)c.addEventListener('click',function(){if(o){o.classList.remove('open');o.setAttribute('aria-hidden','true');}});
+});
+</script>
+</body></html>
